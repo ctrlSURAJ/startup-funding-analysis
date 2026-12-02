@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -10,12 +12,13 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 st.set_page_config(page_title="Startup Funding and Exit Analysis", layout="wide")
 TEAL, AMBER, NAVY = "#0E9AA7", "#F4A259", "#10243E"
+DATA = Path(__file__).resolve().parent / "data"   # works from any working directory
 
 
 @st.cache_data
 def load():
-    rounds = pd.read_csv("data/rounds_slim.csv")
-    feat = pd.read_csv("data/company_features_slim.csv")
+    rounds = pd.read_csv(DATA / "rounds_slim.csv")
+    feat = pd.read_csv(DATA / "company_features_slim.csv")
     return rounds, feat
 
 
@@ -169,11 +172,11 @@ elif page == "Exit estimator":
 elif page == "Model results":
     st.title("Model results")
     st.subheader("Exit classification (time-aware split: train 2005 to 2008, test 2009 to 2010)")
-    st.dataframe(pd.read_csv("data/exit_model_metrics.csv"), width="stretch", hide_index=True)
-    fi = pd.read_csv("data/feature_importance.csv").sort_values("importance")
+    st.dataframe(pd.read_csv(DATA / "exit_model_metrics.csv"), width="stretch", hide_index=True)
+    fi = pd.read_csv(DATA / "feature_importance.csv").sort_values("importance")
     st.plotly_chart(px.bar(fi, x="importance", y="feature", orientation="h", title="Top features (random forest, permutation importance)", color_discrete_sequence=[TEAL]), width="stretch")
     st.subheader("Funding regression (log10 of total raised)")
-    st.dataframe(pd.read_csv("data/regression_metrics.csv"), width="stretch", hide_index=True)
+    st.dataframe(pd.read_csv(DATA / "regression_metrics.csv"), width="stretch", hide_index=True)
     st.markdown("**How to read this**\n- Exit is rare (about 5% of all companies), so we judge models on ROC-AUC, precision and recall, not accuracy.\n- ROC-AUC about 0.68 beats the sector baseline (0.54) but is modest: funding data alone has limited power to predict exits.\n- The regression explains about 74% of the variation, but the first round is part of the total, so part of that is mechanical.\n- Status, closed date, milestones and post-IPO rounds are excluded to avoid leakage.")
 
 # ------------------------------------------------------------------ Data quality
