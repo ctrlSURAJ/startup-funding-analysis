@@ -1,0 +1,11 @@
+feature,importance
+country,0.0343
+avg_participants,0.0214
+sector,0.0076
+days_first_to_last,0.0068
+avg_gap_days,0.0058
+log_first_round_usd,0.0052
+n_venture,0.005
+years_to_first_round,0.0034
+log_max_round_usd,0.0021
+n_rounds,0.0015

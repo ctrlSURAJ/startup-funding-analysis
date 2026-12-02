@@ -1,0 +1,4 @@
+model,mae_log10,rmse_log10,r2,typical_error_factor
+Baseline: training median,0.817,1.063,-0.235,6.56
+Ridge regression,0.389,0.492,0.735,2.45
+Gradient boosting,0.378,0.488,0.739,2.39

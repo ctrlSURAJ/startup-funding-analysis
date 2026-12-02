@@ -1,0 +1,4 @@
+model,roc_auc,pr_auc,precision_0.5,recall_0.5,f1_0.5,precision_top20,recall_top20,lift_top20
+Baseline: sector exit rate,0.543,0.126,,,,,,
+Logistic regression,0.678,0.206,0.168,0.599,0.263,0.22,0.409,2.047
+Random forest,0.665,0.181,0.18,0.567,0.273,0.19,0.355,1.773
